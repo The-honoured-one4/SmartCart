@@ -331,7 +331,7 @@ def initialize_database():
 
 
 # ==========================================
-# RUN DATABASE INITIALIZATION
+# RUN DATABASECREATE INITIALIZATION
 # ==========================================
 
 if __name__ == "__main__":

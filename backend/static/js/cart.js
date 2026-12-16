@@ -1,5 +1,5 @@
 // Load cart from browser storage
-let cart = JSON.parse(localStorage.getItem("smartCart")) || [];
+let smartCartItems = JSON.parse(localStorage.getItem("smartCart")) || [];
 
 // Add products to cart
 const addButtons = document.querySelectorAll(".add-to-cart");
