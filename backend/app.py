@@ -1151,54 +1151,7 @@ def delete_product(product_id):
 
     return redirect(url_for("manage_products"))
 # ==========================================
-# TEMPORARY ADMIN SETUP
-# REMOVE AFTER USE
-# ==========================================
 
-@app.route("/temporary-admin-setup", methods=["GET", "POST"])
-def temporary_admin_setup():
-
-    if "user_id" not in session:
-        return "Please log in first.", 401
-
-    setup_token = os.environ.get("ADMIN_SETUP_TOKEN")
-
-    if not setup_token:
-        return "Admin setup is disabled.", 403
-
-    if request.method == "POST":
-
-        submitted_token = request.form.get("token", "")
-
-        if not secrets.compare_digest(
-            submitted_token,
-            setup_token
-        ):
-            return "Invalid setup token.", 403
-
-        connection = get_connection()
-
-        try:
-            connection.execute(
-                "UPDATE users SET role = 'admin' WHERE id = ?",
-                (session["user_id"],)
-            )
-
-            connection.commit()
-
-            return "Administrator access successfully granted! You can now open /admin."
-
-        finally:
-            connection.close()
-
-    return """
-    <h2>SmartCart Admin Setup</h2>
-    <form method="POST">
-        <label>Enter setup token:</label>
-        <input type="password" name="token" required>
-        <button type="submit">Activate Administrator</button>
-    </form>
-    """
 
 # ==========================================
 # RUN SMARTCART
