@@ -1,0 +1,755 @@
+/* General page styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #222;
+}
+
+/* Navigation Bar */
+
+header {
+    background-color: #172554;
+    color: white;
+    padding: 20px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Homepage Hero */
+
+.hero {
+    background-color: #dbeafe;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.shop-button {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+
+    padding: 14px 30px;
+    border-radius: 8px;
+
+    text-decoration: none;
+}
+
+/* Feature Section */
+
+.features {
+    padding: 60px 6%;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+}
+
+.feature-card {
+    display: inline-block;
+    background-color: white;
+
+    width: 28%;
+    margin: 1%;
+    padding: 30px;
+
+    border-radius: 10px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #172554;
+    color: white;
+
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .feature-card {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+/* ==================================
+   PRODUCTS PAGE
+================================== */
+
+.product-heading {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #dbeafe;
+}
+
+.product-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.product-heading p {
+    font-size: 17px;
+}
+
+
+/* Product Grid */
+
+.product-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+    padding: 40px 6%;
+}
+
+
+/* Individual Product Card */
+
+.product-card {
+    background-color: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 3px 12px
+        rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s;
+}
+
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* Product Images */
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+
+    object-fit: contain;
+
+    margin-bottom: 15px;
+}
+
+
+/* Product Information */
+
+.product-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.product-card p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.product-card h4 {
+    font-size: 21px;
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+
+/* Add to Cart Button */
+
+.product-card button {
+    background-color: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 22px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+.product-card button:hover {
+    background-color: #172554;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 800px) {
+
+    .product-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Login and Registration Pages */
+
+.form-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.form-container > p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container label {
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.form-container input,
+.form-container select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-container button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-container button:hover {
+    background: #0056b3;
+}
+
+/* Shopping Cart Page */
+
+.cart-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.cart-container h2 {
+    margin-bottom: 25px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f2f2f2;
+    border-radius: 8px;
+}
+
+.continue-shopping,
+.checkout-button {
+    display: inline-block;
+    margin: 10px 5px 0 0;
+    padding: 12px 18px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.checkout-button {
+    background: #28a745;
+}
+
+.continue-shopping:hover,
+.checkout-button:hover {
+    opacity: 0.85;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-container {
+        padding: 15px;
+    }
+
+    .form-container {
+        margin: 25px 15px;
+    }
+}
+/* ============================= */
+/* CHECKOUT PAGE */
+/* ============================= */
+
+.checkout-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout-container h2 {
+    margin-bottom: 10px;
+}
+
+.checkout-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.checkout-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.delivery-section,
+.order-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.delivery-section h3,
+.order-summary h3 {
+    margin-bottom: 20px;
+}
+
+.delivery-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.delivery-section label {
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+.delivery-section input,
+.delivery-section textarea,
+.delivery-section select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.delivery-section textarea {
+    resize: vertical;
+}
+
+.place-order-btn {
+    margin-top: 25px;
+    padding: 13px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.place-order-btn:hover {
+    background: #218838;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.discount-note {
+    margin-top: 20px;
+    padding: 12px;
+    background: #eaf5ff;
+    color: #24527a;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.back-to-cart {
+    display: inline-block;
+    margin-top: 25px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+
+/* ============================= */
+/* ORDER SUCCESSFUL PAGE */
+/* ============================= */
+
+.success-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.success-container h2 {
+    color: #218838;
+    margin-bottom: 15px;
+}
+
+.success-message {
+    color: #666;
+    line-height: 1.6;
+}
+
+.success-details {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.success-details h3 {
+    margin-bottom: 15px;
+}
+
+.success-details p {
+    margin: 12px 0;
+}
+
+.thank-you {
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+.shop-again-btn,
+.home-btn {
+    display: inline-block;
+    margin: 7px;
+    padding: 12px 18px;
+    color: white;
+    background: #007bff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.home-btn {
+    background: #555;
+}
+
+.shop-again-btn:hover,
+.home-btn:hover {
+    opacity: 0.85;
+}
+
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+@media (max-width: 750px) {
+
+    .checkout-content {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-container {
+        padding: 15px;
+    }
+
+    .success-container {
+        margin: 30px 15px;
+        padding: 25px 15px;
+    }
+
+    .summary-row,
+    .summary-total {
+        font-size: 14px;
+    }
+}
+/* Dynamic Cart Buttons */
+
+.cart-item button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.cart-item button:hover {
+    background: #0056b3;
+}
+
+#cart-items {
+    margin-top: 20px;
+}
+
+#cart-items .cart-item {
+    flex-wrap: wrap;
+}
+/* Checkout and Order Summary */
+
+.checkout-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.delivery-section,
+.order-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.delivery-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.delivery-section label {
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+.delivery-section input,
+.delivery-section textarea,
+.delivery-section select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.place-order-btn {
+    margin-top: 25px;
+    padding: 13px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.summary-row,
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.summary-total {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.discount-note {
+    margin-top: 20px;
+    padding: 12px;
+    background: #eaf5ff;
+    border-radius: 5px;
+}
+
+.back-to-cart {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+/* Order Success */
+
+.success-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    font-size: 45px;
+}
+
+.success-details {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.success-details p {
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.shop-again-btn,
+.home-btn {
+    display: inline-block;
+    margin: 7px;
+    padding: 12px 18px;
+    color: white;
+    background: #007bff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.home-btn {
+    background: #555;
+}
+
+@media (max-width: 750px) {
+
+    .checkout-content {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-container {
+        padding: 15px;
+    }
+
+    .success-container {
+        margin: 30px 15px;
+        padding: 25px 15px;
+    }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | SmartCart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>SmartCart</h1>
+
+        <nav class="nav">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('product') }}">Products</a>
+            <a href="{{ url_for('cart') }}">Cart</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}">My Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+
+    <!-- PRODUCTS -->
+    <main class="products-container">
+
+        <div class="section-heading">
+            <h2>Our Products</h2>
+            <p>Discover quality products at great prices.</p>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    {% if product.id == 1 %}
+                        🎧
+                    {% elif product.id == 2 %}
+                        ⌚
+                    {% elif product.id == 3 %}
+                        🔊
+                    {% elif product.id == 4 %}
+                        🎒
+                    {% elif product.id == 5 %}
+                        ⌨️
+                    {% elif product.id == 6 %}
+                        🖱️
+                    {% else %}
+                        🛍️
+                    {% endif %}
+                </div>
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+
+                <p class="product-price">
+                    ₹{{ "%.2f"|format(product.price) }}
+                </p>
+
+                <p class="product-stock">
+                    {% if product.stock > 0 %}
+                        In Stock
+                    {% else %}
+                        Out of Stock
+                    {% endif %}
+                </p>
+
+                <button
+                    class="btn add-to-cart"
+                    type="button"
+                    data-id="{{ product.id }}"
+                    data-name="{{ product.name }}"
+                    data-price="{{ product.price }}"
+                    {% if product.stock <= 0 %}disabled{% endif %}>
+
+                    {% if product.stock > 0 %}
+                        Add to Cart
+                    {% else %}
+                        Out of Stock
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No products are currently available.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="continue-shopping">
+            <a href="{{ url_for('cart') }}" class="btn">
+                View Shopping Cart
+            </a>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 SmartCart. All Rights Reserved.</p>
+    </footer>
+
+
+    <!-- CART JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+
+</body>
+</html>

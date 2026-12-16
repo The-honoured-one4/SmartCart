@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Orders - SmartCart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .orders-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .orders-container h1 {
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .orders-table th {
+            background: #222;
+            color: white;
+        }
+
+        .orders-table tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .empty-message {
+            padding: 25px;
+            background: #f5f5f5;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orders-container">
+
+        <h1>SmartCart - Order Management</h1>
+
+        <p>Total Orders: {{ orders|length }}</p>
+
+        <div class="table-wrapper">
+
+            {% if orders %}
+
+            <table class="orders-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer ID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>{{ order['id'] }}</td>
+
+                        <td>
+                            {{ order['user_id'] if 'user_id' in order.keys() else 'N/A' }}
+                        </td>
+
+                        <td>
+                            {{ order['customer_name'] if 'customer_name' in order.keys() and order['customer_name'] else 'N/A' }}
+                        </td>
+
+                        <td>
+                            {{ order['created_at'] if 'created_at' in order.keys() else 'N/A' }}
+                        </td>
+
+                        <td>
+                            {% if 'total' in order.keys() %}
+                                ₹{{ order['total'] }}
+                            {% elif 'total_amount' in order.keys() %}
+                                ₹{{ order['total_amount'] }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <td class="status">
+                            {{ order['status'] if 'status' in order.keys() else 'Pending' }}
+                        </td>
+                        <td>
+    <a href="{{ url_for('admin_order_details', order_id=order['id']) }}">
+        View Details
+    </a>
+</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty-message">
+                <h3>No orders found.</h3>
+                <p>Customer orders will appear here.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

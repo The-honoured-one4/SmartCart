@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCart | Home</title>
+
+    <!-- Flask CSS connection -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h1>SmartCart</h1>
+
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('product') }}">Products</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('register') }}">Register</a></li>
+                <li><a href="{{ url_for('cart') }}">Cart</a></li>
+                <a href="{{ url_for('dashboard') }}">My Dashboard</a>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <h2>Welcome to SmartCart!</h2>
+
+            <p>
+                Your smart destination for shopping and saving.
+                Enjoy exciting discounts on your favourite products.
+            </p>
+
+            <a href="{{ url_for('product') }}" class="btn">
+                Shop Now
+            </a>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2>Why Choose SmartCart?</h2>
+
+            <div class="feature-container">
+
+                <div class="feature-box">
+                    <h3>Smart Discounts</h3>
+                    <p>
+                        Get discounts based on your membership
+                        and shopping cart value.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Easy Shopping</h3>
+                    <p>
+                        Browse products and manage your
+                        shopping cart easily.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Special Offers</h3>
+                    <p>
+                        Enjoy seasonal discounts and
+                        exciting shopping offers.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SmartCart. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

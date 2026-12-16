@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>SmartCart</h1>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('product') }}">Products</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <h2>My Dashboard</h2>
+
+    <section class="dashboard-profile">
+        <h3>Welcome, {{ user.name }}!</h3>
+
+        <p><strong>Username:</strong> {{ user.username }}</p>
+
+        <p>
+            <strong>Membership:</strong>
+            {{ user.membership }}
+        </p>
+    </section>
+
+    <section class="order-history">
+
+        <h2>My Order History</h2>
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+                <div class="order-card">
+
+                    <h3>Order #{{ order.order_number }}</h3>
+
+                    <p>
+                        <strong>Order Total:</strong>
+                        ₹{{ "%.2f"|format(order.total) }}
+                    </p>
+
+                    <p>
+                        <strong>Payment Method:</strong>
+                        {{ order.payment_method }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ order.status }}
+                    </p>
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        {{ order.order_date }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>You haven't placed any orders yet.</p>
+
+            <a href="{{ url_for('product') }}">
+                Start Shopping
+            </a>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SmartCart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+
+            <h2>SmartCart Admin Panel</h2>
+
+            <nav class="nav">
+                <a href="{{ url_for('home') }}">Visit Website</a>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('manage_products') }}">Manage Products</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container dashboard-container">
+
+        <h1>Administrator Dashboard</h1>
+
+        <p class="welcome-message">
+            Welcome, {{ admin_name }}!
+        </p>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="dashboard-statistics">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <p>{{ total_customers }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p>{{ total_orders }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Sales</h3>
+                <p>
+                    ₹{{ "%.2f"|format(total_sales) }}
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN MANAGEMENT -->
+        <section class="dashboard-section">
+
+            <h2>Admin Management</h2>
+
+            <div class="admin-links">
+
+                <!-- PRODUCT MANAGEMENT -->
+                <div class="admin-card">
+
+                    <h3>Product Management</h3>
+
+                    <p>
+                        Add, edit, delete and manage
+                        products in your store.
+                    </p>
+
+                    <a href="{{ url_for('manage_products') }}"
+                       class="btn">
+                        Manage Products
+                    </a>
+
+                </div>
+
+
+                <!-- ORDER MANAGEMENT -->
+                <div class="admin-card">
+
+                    <h3>Order Management</h3>
+
+                    <p>
+                        View customer orders and
+                        manage their order status.
+                    </p>
+
+                    <button class="btn" disabled>
+                        Coming Soon
+                    </button>
+
+                </div>
+
+
+                <!-- CUSTOMER MANAGEMENT -->
+                <div class="admin-card">
+
+                    <h3>Customer Management</h3>
+
+                    <p>
+                        View registered customers
+                        and their membership details.
+                    </p>
+
+                    <button class="btn" disabled>
+                        Coming Soon
+                    </button>
+
+                </div>
+
+
+                <!-- SEASONAL OFFER MANAGEMENT -->
+                <div class="admin-card">
+
+                    <h3>Seasonal Offer Management</h3>
+
+                    <p>
+                        Activate or deactivate
+                        seasonal discount offers.
+                    </p>
+
+                    <button class="btn" disabled>
+                        Coming Soon
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SmartCart.
+            Admin Dashboard.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

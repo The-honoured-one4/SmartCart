@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart | Order Successful</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h1>SmartCart</h1>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('product') }}">Products</a></li>
+            <li><a href="{{ url_for('cart') }}">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="success-container">
+
+    <h2>Order Placed Successfully!</h2>
+
+    <p>Thank you for shopping with SmartCart.</p>
+
+    <section class="order-details">
+
+        <h3>Order Details</h3>
+
+        <p>
+            <strong>Order ID:</strong>
+            <span id="order-id">Not Available</span>
+        </p>
+
+        <p>
+            <strong>Customer Name:</strong>
+            <span id="customer-name">Not Available</span>
+        </p>
+
+        <p>
+            <strong>Delivery Address:</strong>
+            <span id="delivery-address">Not Available</span>
+        </p>
+
+        <p>
+            <strong>Payment Method:</strong>
+            <span id="payment-method">Not Available</span>
+        </p>
+
+        <p>
+            <strong>Order Status:</strong>
+            <span id="order-status">Processing</span>
+        </p>
+
+        <p>
+            <strong>Order Total:</strong>
+            ₹<span id="order-total">0</span>
+        </p>
+
+    </section>
+
+    <a href="{{ url_for('home') }}" class="btn">
+        Continue Shopping
+    </a>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 SmartCart. All Rights Reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/order-success.js') }}"></script>
+
+</body>
+</html>
